@@ -1,0 +1,9 @@
+Welcome to the epiform wiki!
+
+.. raw:: html
+
+    <p align="center">
+      <a href="https://epiform.vercel.app">
+        <img width="300" src="https://raw.githubusercontent.com/s-amiour/epiform/refs/heads/main/docs/banner.svg">
+      </a>
+    </p>
