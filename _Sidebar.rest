@@ -10,7 +10,7 @@
 
   - `JSON Data Model </s-amiour/epiform/wiki/JSON-Data-Model/>`_
   - `Adding New Procedures </s-amiour/epiform/wiki/Adding-New-Procedures/>`_
-  - `Translation Guidelines </s-amiour/epiform/wiki/Translation-Guidelines/>`_
+
 - UI & Design System
 
   - `Tailwind v4 Styling </s-amiour/epiform/wiki/Tailwind-v4-Styling/>`_
