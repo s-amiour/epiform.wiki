@@ -1,0 +1,61 @@
+This page explains the architectural decision to build a "serverless" application and why that is a feature, not a limitation.
+
+.. raw:: html
+
+    <!-- Style: <hr-like> -->
+    <h2></h2>
+
+Client-Side Philosophy
+======================
+
+**epiform** is architected as a **Pure Frontend Single Page Application (SPA)**. This means that once the application loads in the user's browser, it operates entirely independently of a web server. There are no API calls to a backend, no database queries, and no user authentication servers.
+
+
+.. raw:: html
+    <h3>The "No-Backend" Architecture</h3>
+
+In a traditional web application, every click often triggers a request to a server (e.g., ``GET /api/procedures``). If the server is slow or down, the application breaks.
+
+**epiform** flips this model:
+
+1. **The "Database" is Static**: All procedure data is stored in a JSON file bundled directly with the application code.
+
+2. **The "Server" is the Browser**: Logic for sorting, filtering, and updating progress happens instantly in the user's JavaScript engine.
+
+3. **The "Cloud" is LocalStorage**: User progress is saved to the browser's built-in memory.
+
+.. raw:: html
+
+    <br />
+    <h2>Why we chose this approach</h2>
+
+1. **Zero Downtime Reliability**
+
+French bureaucracy is stressful enough without having to worry about a "500 Internal Server Error."
+
+  - Because there is no database to crash, the app is always available.
+  - As long as the static files are hosted (on Vercel/GitHub), the app works perfectly.
+
+2. **Instant Interactions**
+
+Since the app never waits for an API response, the UI is latency-free.
+
+  - Marking a step as "Done" updates the state in 0ms.
+  - Navigating between pages happens instantly because all views are pre-loaded.
+
+3. Absolute Privacy
+
+We collect zero data.
+
+  - Because we have no backend, we physically cannot store user data even if we wanted to.
+  - Students can feel safe tracking sensitive administrative steps because that information never leaves their device.
+
+.. raw:: html
+
+    <br />
+    <h2>⚖️ The Trade-off</h2>
+
+The only limitation of this architecture is **Cross-Device Sync**.
+
+- Since data is stored in the browser, progress on your phone does not automatically sync to your laptop.
+- We believe this is an acceptable trade-off for the speed, privacy, and reliability gains.
