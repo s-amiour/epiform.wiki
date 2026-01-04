@@ -1,4 +1,4 @@
-Welcome to the epiform wiki!
+Welcome to the epiform wiki! *epiform's mission is to ease « La Paperasse » for international students.*
 
 .. raw:: html
 
@@ -7,3 +7,11 @@ Welcome to the epiform wiki!
         <img width="300" src="https://raw.githubusercontent.com/s-amiour/epiform/refs/heads/main/docs/banner.svg">
       </a>
     </p>
+    <h3>Quick Links</h3>
+
+- `Add a new procedure <s-amiour/epiform/wiki/Adding-New-Procedures>`_
+
+- Found a bug.
+
+  - `Contribute </s-amiour/epiform/wiki/Contribution-Guidelines/>`_
+  - `Signal it <https://epiform.vercel.app/contact/>`_
