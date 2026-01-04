@@ -9,7 +9,7 @@ Welcome to the epiform wiki! *epiform's mission is to ease « La Paperasse » fo
     </p>
     <h3>Quick Links</h3>
 
-- `Add a new procedure <s-amiour/epiform/wiki/Adding-New-Procedures>`_
+- `Add a new procedure </s-amiour/epiform/wiki/Adding-New-Procedures>`_
 
 - Found a bug.
 
