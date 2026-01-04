@@ -1,1 +1,119 @@
-<awaiting>
+This page is designed to be the "Instruction Manual" for non-technical contributors who just want to add content without breaking the app.
+
+.. raw:: html
+
+    <h2></h2>
+
+**File Location**: ``src/proceduresdata.json``
+
+The entire content of the epiform application drives from a single JSON file. To add a new administrative procedure, you simply append a new object to the main list in this file.
+
+.. raw:: html
+
+    <h3>📝 Step-by-Step Workflow</h3>
+
+1. **Locate the Data File**
+Open the project in your code editor and navigate to: ``src/proceduresdata.json``
+
+2. **Scroll to the Bottom**
+Find the very last closing brace ``}`` of the last procedure in the list. Add a **comma** ``,`` after it, and create a new line.
+
+3. **Copy & Paste the Template**
+Copy the template block below and paste it into your new line.
+
+4. **Fill in the Data**
+IDs: Must be unique. Look at the previous procedure's ID (e.g., "13") and increment it (e.g., "14").
+
+- Icons: Visit Lucide Icons to find a suitable icon name. Use the kebab-case name (e.g., ``file-text``, ``credit-card``).
+
+- Text: Fill in both English (``en``) and French (``fr``) fields.
+
+5. **Validate**
+Ensure your JSON is valid (no trailing commas, all strings quoted).
+
+.. raw:: html
+
+    <br />
+    <h2>Copy Paste Template</h2>
+
+.. code-block:: json
+
+    {
+  "id": "UNIQUE-ID-HERE",
+  "title": {
+    "en": "Procedure Name",
+    "fr": "Nom de la procédure"
+  },
+  "icon": "circle-help",
+  "label": {
+    "en": "Category Label",
+    "fr": "Étiquette"
+  },
+  "description": {
+    "en": "Short description for the card (1 sentence).",
+    "fr": "Courte description pour la carte (1 phrase)."
+  },
+  "shortSummary": {
+    "en": "Quick stats (e.g., Cost: €50)",
+    "fr": "Stats rapides (ex: Coût : 50 €)"
+  },
+  "status": "todo",
+  "category": "optional",
+  "prerequisites": [],
+  "detailedInfo": {
+    "overview": {
+      "en": "A brief introduction to what this procedure is.",
+      "fr": "Une brève introduction à cette procédure."
+    },
+    "discussion": {
+      "en": "A longer explanation of the context and why it is important.",
+      "fr": "Une explication plus longue du contexte et de son importance."
+    },
+    "steps": {
+      "en": [
+        "First step action",
+        "Second step action"
+      ],
+      "fr": [
+        "Action de la première étape",
+        "Action de la deuxième étape"
+      ]
+    },
+    "requiredDocuments": {
+      "en": [ "Passport", "Proof of address" ],
+      "fr": [ "Passeport", "Justificatif de domicile" ]
+    },
+    "tips": {
+      "en": [ "Tip: Do this early in the morning." ],
+      "fr": [ "Conseil : Faites ceci tôt le matin." ]
+    },
+    "officialLinks": [
+      {
+        "title": {
+          "en": "Official Website",
+          "fr": "Site Officiel"
+        },
+        "url": "https://example.com"
+      }
+    ]
+   }
+ }
+
+.. raw:: html
+
+    <h2/</h2>
+    <h3>✅ Contributor Checklist</h3>
+
+Before submitting a **Pull Request**, please verify the following:
+
+- **Unique ID**: Does the id conflict with any existing procedure? (e.g., do not use "1" if it already exists).
+- **Matching Arrays**: Do the English and French lists match in length?
+
+  - If steps.en has 5 items, steps.fr must also have 5 items. The UI maps them index-by-index.
+- Escaped Quotes: If your text contains double quotes ", you must escape them with a backslash \".
+
+  - Incorrect: "description": "Click "Apply" now"
+  - Correct: "description": "Click \"Apply\" now"
+  - Better: Use single quotes inside: "description": "Click 'Apply' now"
+- Valid Icon: Does the icon string match a valid name from Lucide.dev?
+- Category Enum: Is the category one of: "obligatory", "highly-recommended", or "optional"?
