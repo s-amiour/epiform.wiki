@@ -14,4 +14,4 @@ Welcome to the epiform wiki! *epiform's mission is to ease « La Paperasse » fo
 - Found a bug.
 
   - `Contribute </s-amiour/epiform/wiki/Contribution-Guidelines/>`_
-  - `Signal it <https://epiform.vercel.app/contact/>`_
+  - `Signal it <https://epiform.vercel.app/en/contact/>`_
