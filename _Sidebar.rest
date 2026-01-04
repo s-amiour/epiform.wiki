@@ -4,7 +4,7 @@
 - `Tech Stack & Ecosystem </s-amiour/epiform/wiki/Tech-Stack-&-Ecosystem/>`_
 - Architecture
 
-  - `Client-Side Philosophy </s-amiour/epiform/wiki/Client-Side-Philosophy/>`_
+  - `Client-Side Philosophy </s-amiour/epiform/wiki/Client%2DSide-Philosophy/>`_
   - `Local Persistence </s-amiour/epiform/wiki/Local-Persistence/>`_
 - Data & Content
 
