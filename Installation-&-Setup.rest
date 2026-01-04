@@ -1,1 +1,120 @@
-.. coming
+Follow these steps to get the **epiform** development environment running on your machine.
+
+.. I have to use html for h2 and h3 because to use rst, i have to use h1 before h2, and h2 before h3. The following html code is rendered thanks to the raw directive.
+
+.. raw:: html
+
+    <h2>Prerequisites</h2>
+
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js(v20.0.0 or higher)**: Required for React 19 and Tailwind 4.
+
+  - *Check version:* `node -v`
+- **Git**: Version control.
+- **npm (Node Package Manager)**: Usually included in Node.js installation.
+
+
+
+.. raw:: html
+
+    <br />
+    <h2>Installation Guide</h2>
+    <h3>1. Fork the Repository</h3>
+
+1. Go to `epiform repository </s-amiour/epiform>`_
+2. Click the **Fork** button in the top-right corner.
+3. This creates a copy of the project in your own GitHub account.
+
+.. raw:: html
+
+    <h3>2. Clone Your Fork</h3>
+
+Open your terminal and clone **your** version of the repository (replace `YOUR-USERNAME` with your actual GitHub username):
+
+.. code-block:: bash
+
+    git clone [https://github.com/YOUR-USERNAME/epiform.git](https://github.com/YOUR-USERNAME/epiform.git)
+    cd epiform
+
+.. raw:: html
+
+    <h3>3. Set Up Origin (Optional but Recommended)</h3>
+
+To keep your local version up-to-date with the original project, add the original repository as a remote named ``upstream``:
+
+.. code-block:: bash
+
+    git remote add upstream https://github.com/s-amiour/epiform.git
+
+*Now, whenever the original project changes, you can pull the new changes to your working repository!*
+
+.. raw:: html
+
+    <h3>4. Install Dependencies</h3>
+
+Install the required packages (React 19, Tailwind 4, etc.) found in ``packages.json``:
+
+.. code-block:: bash
+
+    npm install
+
+.. raw:: html
+
+    <h3>5. Start the development server</h3>
+
+Start the local server in watch mode:
+
+.. code-block:: bash
+
+    npm run dev
+
+.. raw:: html
+
+    <h3>6. Open in Browser</h3>
+
+Click the link (usually ``https://localhost:<port>`` provided in the terminal output. The output should look something like this:
+
+.. code-block:: bash
+
+    
+    > epiform@0.0.0 dev
+    > vite
+
+    ✔ Console Ninja extension is connected to Vite, see https://tinyurl.com/2vt8jxzw
+    
+      VITE v7.2.6  ready in 1534 ms
+    
+      ➜  Local:   http://localhost:3001/
+      ➜  Network: use --host to expose
+      ➜  press h + enter to show help
+
+*Click the local live server link (port 3001).*
+
+---
+
+.. raw:: html
+
+    <h2>Troubleshooting</h2>
+
+1. **"Permission Denied" when pushing**
+
+If you see an error saying ``403`` or ``Permission Denied`` when running ``git push``, you likely cloned the main repository directly instead of your fork.
+
+>>> **FIX**: Fork the repository, update your remote URL (origin), and try again.
+
+2. **"Port 3001 is already in use"**
+
+Vite is configured, in the project, to use port 3001 for the server. If it is busy, Vite will automatically try the next available port (i.e. ``3002``, ``3003``, etc.)
+
+3. **Node Version Errors**
+
+If you see "Unsupported Engine" or syntax errors:
+
+>>> **FIX**: Ensure you are using Node v20+.
+
+.. code-block:: bash
+
+    nvm install 20
+    nvm use 20
