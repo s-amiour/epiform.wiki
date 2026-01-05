@@ -1,1 +1,147 @@
-<awaiting> ofc more bullet points (headers)
+Contribution Guidelines
+=======================
+
+Thank you for investing your time in contributing to **epiform**!
+To keep our history clean and our deployment pipeline stable, we follow strict development standards.
+
+Branch Naming Convention
+------------------------
+
+We use a structured branching strategy. Please adhere to these prefixes when creating a new branch:
+
++-----------------+------------------------------------------+----------------------------------+
+| Prefix          | Use Case                                 | Example                          |
++=================+==========================================+==================================+
+| **feat/** | A new feature or component               | ``feat/dark-mode-toggle``        |
++-----------------+------------------------------------------+----------------------------------+
+| **fix/** | A bug fix                                | ``fix/mobile-scroll-issue``      |
++-----------------+------------------------------------------+----------------------------------+
+| **data/** | **Specific to epiform:** Adding/Editing  | ``data/add-insurance-procedure`` |
+|                 | JSON procedures                          |                                  |
++-----------------+------------------------------------------+----------------------------------+
+| **docs/** | Documentation changes only               | ``docs/update-readme``           |
++-----------------+------------------------------------------+----------------------------------+
+| **refactor/** | Code cleanup without behavior change     | ``refactor/nav-component``       |
++-----------------+------------------------------------------+----------------------------------+
+
+How to branch
+~~~~~~~~~~~~~
+
+.. code-block:: bash
+
+   # 1. Always pull latest main first
+   git checkout main
+   git pull origin main
+
+   # 2. Create your branch
+   git checkout -b feat/my-amazing-feature
+
+Commit Standards
+----------------
+
+We strictly follow `Conventional Commits <https://www.conventionalcommits.org/>`_ to ensure consistency and enable automated changelog generation.
+
+Format Structure
+~~~~~~~~~~~~~~~~
+
+Your commit message must follow this exact format:
+
+.. code-block:: text
+
+   <type>(<scope>): <subject>
+
+   [optional body]
+
+   [optional footer]
+
+1. Types
+~~~~~~~~
+
+* **feat**: A new feature (correlates with ``MINOR`` in Semantic Versioning).
+* **fix**: A bug fix (correlates with ``PATCH``).
+* **data**: **Project Specific**: Updates to ``proceduresdata.json``.
+* **docs**: Documentation changes.
+* **style**: Formatting, missing semi-colons, etc. (no code change).
+* **refactor**: Code changes that neither fix a bug nor add a feature.
+* **test**: Adding or updating tests.
+* **chore**: Build process, tools, libraries.
+* **perf**: Performance improvements.
+* **ci**: CI/CD configuration.
+* **revert**: Reverting a previous commit.
+
+2. Scope
+~~~~~~~~
+
+The scope is optional but recommended. It represents the module affected.
+
+* ``feat(auth):``
+* ``fix(ui):``
+* ``data(procedure):``
+
+3. Subject
+~~~~~~~~~~
+
+The short description of the change.
+
+* Use **imperative, present tense** (e.g., "change", NOT "changed" or "changes").
+* **Don't** capitalize the first letter.
+* **No period** at the end.
+
+Examples
+~~~~~~~~
+
+**Standard Feature:**
+
+.. code-block:: bash
+
+   git commit -m "feat(nav): add responsive hamburger menu"
+
+**Data Update (Common for this project):**
+
+.. code-block:: bash
+
+   git commit -m "data(json): add housing insurance procedure"
+
+**Breaking Change:**
+
+.. code-block:: text
+
+   refactor(utils): simplify date formatting methods
+
+   BREAKING CHANGE: The dateFormat() method now requires an explicit locale parameter.
+
+Enforcing Convention
+--------------------
+
+This repository uses a **Git Hook** (via Husky/Commitlint) to enforce these messages.
+If you try to commit with a message like ``"fixed bug"``, **the commit will be rejected** with an error explanation.
+
+Pull Request Process
+--------------------
+
+1. **Push your branch** to your fork:
+
+   .. code-block:: bash
+
+      git push origin feat/my-feature
+
+2. **Open a Pull Request (PR)** on GitHub against the ``main`` branch.
+3. **Fill out the PR Template**: Explain *what* you changed and *why*.
+4. **Wait for Review**: A maintainer will review your code.
+5. **Address Comments**: If changes are requested, push new commits to the *same branch*. The PR will update automatically.
+
+For Data Contributors
+~~~~~~~~~~~~~~~~~~~~~
+
+If you are only adding a procedure to ``proceduresdata.json``:
+
+1. Ensure you have checked the `JSON Data Model <wiki/Data-Model>`_ guidelines.
+2. Use the ``data/`` branch prefix.
+3. Verify that your JSON is valid before pushing.
+
+Benefits of this Workflow
+-------------------------
+
+* **Automated Changelogs:** We generate release notes automatically based on ``feat`` and ``fix`` commits.
+* **Semantic Versioning:** We know exactly when to bump version numbers (v1.0.0 -> v1.1.0).
+* **Clear History:** ``git log`` becomes a readable history of *what* happened, not just a list of "updates."
