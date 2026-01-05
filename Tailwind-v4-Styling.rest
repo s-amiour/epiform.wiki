@@ -1,1 +1,48 @@
-should contain further points
+This page guides contributors on how to work with the new CSS-First configuration introduced in Tailwind v4, which differs significantly from the older tailwind.config.js approach.
+
+.. raw:: html
+
+    <h2></h2>
+    <h3>🎨 Tailwind v4 Styling</h3>
+
+**epiform** uses **Tailwind CSS v4**, which runs on the new high-performance Oxide engine.
+
+.. raw:: html
+
+    <h3>Key Differences in v4</h3>
+
+If you are used to Tailwind v3, here is what has changed:
+
+1. **No** ``tailwind.config.js``: We do not use a JavaScript configuration file. All customizations are defined directly in CSS.
+2. **Zero Runtime**: Styles are compiled ahead of time (AOT) by the Vite plugin, resulting in zero JavaScript bundle size for styles.
+3. **Native CSS Variables**: We use native CSS variables for theming, allowing for dynamic runtime changes (like instant Dark Mode switching)
+
+.. raw:: html
+
+    <h2></h2>
+
+
+.. raw:: html
+
+    <h3>Visual Effect: The Glow Overlay</h3>
+
+**Component**: ``src/components/utils/GlowOverlay.jsx``
+
+To give the application a premium, modern feel ("Appeasing Interface") for the home page, we implement a cursor tracking effect.
+
+https://github.com/user-attachments/assets/d4ceb52a-45ec-429b-9216-0dcf65b79b31
+
+**The Strategy (Performance First)**
+
+Tracking mouse movement in React usually triggers a re-render 60+ times per second if done via ``useState``. This causes lag.
+
+Instead, we use a **Direct DOM Manipulation** strategy:
+
+1. We use ``useRef`` to get a reference to the overlay <div>.
+2. We listen to the native ``mousemove`` event.
+3. We update CSS variables (``--x``, ``--y``) directly on the DOM node.
+4. **Result**: Zero React re-renders. The component mounts once and never updates again, keeping the main thread free.
+
+
+
+
