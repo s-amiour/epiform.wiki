@@ -10,7 +10,7 @@ The entire content of the epiform application drives from a single JSON file. To
 
 .. raw:: html
 
-    <h3>📝 Step-by-Step Workflow</h3>
+    <h3>Step-by-Step Workflow</h3>
 
 1. **Locate the Data File**
 Open the project in your code editor and navigate to: ``src/proceduresdata.json``
@@ -102,7 +102,7 @@ Ensure your JSON is valid (no trailing commas, all strings quoted).
 .. raw:: html
 
     <h2/</h2>
-    <h3>✅ Contributor Checklist</h3>
+    <h3>Contributor Checklist</h3>
 
 Before submitting a **Pull Request**, please verify the following:
 
