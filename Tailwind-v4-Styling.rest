@@ -3,7 +3,7 @@ This page guides contributors on how to work with the new CSS-First configuratio
 .. raw:: html
 
     <h2></h2>
-    <h3>🎨 Tailwind v4 Styling</h3>
+    <h3>Tailwind v4 Styling</h3>
 
 **epiform** uses **Tailwind CSS v4**, which runs on the new high-performance Oxide engine.
 
