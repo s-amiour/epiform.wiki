@@ -35,7 +35,7 @@ Open your terminal and clone **your** version of the repository (replace `YOUR-U
 
 .. code-block:: bash
 
-    git clone [https://github.com/YOUR-USERNAME/epiform.git](https://github.com/YOUR-USERNAME/epiform.git)
+    git clone https://github.com/YOUR-USERNAME/epiform.git
     cd epiform
 
 .. raw:: html
